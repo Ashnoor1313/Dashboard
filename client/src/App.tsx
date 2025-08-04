@@ -10,6 +10,9 @@ import Analytics from "@/pages/analytics";
 import Campaigns from "@/pages/campaigns";
 import Reports from "@/pages/reports";
 import Settings from "@/pages/settings";
+import DataManagement from "@/pages/data-management";
+import Collaboration from "@/pages/collaboration";
+import Customization from "@/pages/customization";
 import Contact from "@/pages/contact";
 import Support from "@/pages/support";
 import PrivacyPolicy from "@/pages/privacy-policy";
@@ -25,6 +28,9 @@ function Router() {
         <Route path="/campaigns" component={Campaigns} />
         <Route path="/reports" component={Reports} />
         <Route path="/settings" component={Settings} />
+        <Route path="/data-management" component={DataManagement} />
+        <Route path="/collaboration" component={Collaboration} />
+        <Route path="/customization" component={Customization} />
         <Route path="/contact" component={Contact} />
         <Route path="/support" component={Support} />
         <Route path="/privacy-policy" component={PrivacyPolicy} />

@@ -1,4 +1,4 @@
-import { BarChart3, BellRing, FileText, Settings, TrendingUp, Users } from "lucide-react";
+import { BarChart3, BellRing, FileText, Settings, TrendingUp, Users, Database, Palette } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { cn } from "@/lib/utils";
 
@@ -7,6 +7,9 @@ const navigation = [
   { name: "Analytics", href: "/analytics", icon: BarChart3, current: false },
   { name: "Campaigns", href: "/campaigns", icon: BellRing, current: false },
   { name: "Reports", href: "/reports", icon: FileText, current: false },
+  { name: "Data Management", href: "/data-management", icon: Database, current: false },
+  { name: "Collaboration", href: "/collaboration", icon: Users, current: false },
+  { name: "Customization", href: "/customization", icon: Palette, current: false },
   { name: "Settings", href: "/settings", icon: Settings, current: false },
 ];
 
