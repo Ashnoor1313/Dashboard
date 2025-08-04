@@ -10,6 +10,10 @@ import Analytics from "@/pages/analytics";
 import Campaigns from "@/pages/campaigns";
 import Reports from "@/pages/reports";
 import Settings from "@/pages/settings";
+import Contact from "@/pages/contact";
+import Support from "@/pages/support";
+import PrivacyPolicy from "@/pages/privacy-policy";
+import TermsOfService from "@/pages/terms-of-service";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -21,6 +25,10 @@ function Router() {
         <Route path="/campaigns" component={Campaigns} />
         <Route path="/reports" component={Reports} />
         <Route path="/settings" component={Settings} />
+        <Route path="/contact" component={Contact} />
+        <Route path="/support" component={Support} />
+        <Route path="/privacy-policy" component={PrivacyPolicy} />
+        <Route path="/terms-of-service" component={TermsOfService} />
         <Route component={NotFound} />
       </Switch>
     </MainLayout>

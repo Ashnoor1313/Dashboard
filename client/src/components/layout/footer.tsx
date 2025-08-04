@@ -189,33 +189,36 @@ const Footer = () => {
           <div className="space-y-4">
             <h3 className="font-semibold text-gray-900 dark:text-white">Contact Us</h3>
             <div className="space-y-3">
-              <button 
-                onClick={() => handleContactClick('email', 'hello@admybrand.com')}
-                className="flex items-center space-x-3 w-full text-left p-2 rounded-lg hover:bg-white/10 dark:hover:bg-white/5 transition-all duration-300 interactive"
-                data-testid="contact-email"
-              >
-                <Mail className="h-4 w-4 text-blue-500 animate-pulse-glow" />
-                <span className="text-sm text-gray-600 dark:text-gray-300 hover:text-blue-500 transition-colors">hello@admybrand.com</span>
-                <ExternalLink className="h-3 w-3 text-gray-400 ml-auto opacity-0 group-hover:opacity-100 transition-opacity" />
-              </button>
-              <button 
-                onClick={() => handleContactClick('phone', '+1 (555) 123-4567')}
-                className="flex items-center space-x-3 w-full text-left p-2 rounded-lg hover:bg-white/10 dark:hover:bg-white/5 transition-all duration-300 interactive"
-                data-testid="contact-phone"
-              >
-                <Phone className="h-4 w-4 text-green-500 animate-wave" />
-                <span className="text-sm text-gray-600 dark:text-gray-300 hover:text-green-500 transition-colors">+1 (555) 123-4567</span>
-                <ExternalLink className="h-3 w-3 text-gray-400 ml-auto opacity-0 group-hover:opacity-100 transition-opacity" />
-              </button>
-              <button 
-                onClick={() => handleContactClick('map', 'San Francisco, CA')}
-                className="flex items-center space-x-3 w-full text-left p-2 rounded-lg hover:bg-white/10 dark:hover:bg-white/5 transition-all duration-300 interactive"
-                data-testid="contact-location"
-              >
-                <MapPin className="h-4 w-4 text-violet-500 animate-bounce" />
-                <span className="text-sm text-gray-600 dark:text-gray-300 hover:text-violet-500 transition-colors">San Francisco, CA</span>
-                <ExternalLink className="h-3 w-3 text-gray-400 ml-auto opacity-0 group-hover:opacity-100 transition-opacity" />
-              </button>
+              <Link href="/contact">
+                <button 
+                  className="flex items-center space-x-3 w-full text-left p-2 rounded-lg hover:bg-white/10 dark:hover:bg-white/5 transition-all duration-300 interactive"
+                  data-testid="contact-email"
+                >
+                  <Mail className="h-4 w-4 text-blue-500 animate-pulse-glow" />
+                  <span className="text-sm text-gray-600 dark:text-gray-300 hover:text-blue-500 transition-colors">hello@admybrand.com</span>
+                  <ExternalLink className="h-3 w-3 text-gray-400 ml-auto opacity-0 group-hover:opacity-100 transition-opacity" />
+                </button>
+              </Link>
+              <Link href="/contact">
+                <button 
+                  className="flex items-center space-x-3 w-full text-left p-2 rounded-lg hover:bg-white/10 dark:hover:bg-white/5 transition-all duration-300 interactive"
+                  data-testid="contact-phone"
+                >
+                  <Phone className="h-4 w-4 text-green-500 animate-wave" />
+                  <span className="text-sm text-gray-600 dark:text-gray-300 hover:text-green-500 transition-colors">+1 (555) 123-4567</span>
+                  <ExternalLink className="h-3 w-3 text-gray-400 ml-auto opacity-0 group-hover:opacity-100 transition-opacity" />
+                </button>
+              </Link>
+              <Link href="/contact">
+                <button 
+                  className="flex items-center space-x-3 w-full text-left p-2 rounded-lg hover:bg-white/10 dark:hover:bg-white/5 transition-all duration-300 interactive"
+                  data-testid="contact-location"
+                >
+                  <MapPin className="h-4 w-4 text-violet-500 animate-bounce" />
+                  <span className="text-sm text-gray-600 dark:text-gray-300 hover:text-violet-500 transition-colors">San Francisco, CA</span>
+                  <ExternalLink className="h-3 w-3 text-gray-400 ml-auto opacity-0 group-hover:opacity-100 transition-opacity" />
+                </button>
+              </Link>
             </div>
             
             {/* Newsletter Signup */}
@@ -266,30 +269,33 @@ const Footer = () => {
           </div>
           
           <div className="flex items-center space-x-6 text-sm">
-            <Button 
-              variant="ghost" 
-              onClick={() => handleLegalClick('Privacy Policy')}
-              className="h-auto p-2 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-white/10 dark:hover:bg-white/5 transition-all duration-300 interactive"
-              data-testid="legal-privacy"
-            >
-              Privacy Policy
-            </Button>
-            <Button 
-              variant="ghost" 
-              onClick={() => handleLegalClick('Terms of Service')}
-              className="h-auto p-2 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-white/10 dark:hover:bg-white/5 transition-all duration-300 interactive"
-              data-testid="legal-terms"
-            >
-              Terms of Service
-            </Button>
-            <Button 
-              variant="ghost" 
-              onClick={() => handleLegalClick('Support')}
-              className="h-auto p-2 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-white/10 dark:hover:bg-white/5 transition-all duration-300 interactive"
-              data-testid="legal-support"
-            >
-              Support
-            </Button>
+            <Link href="/privacy-policy">
+              <Button 
+                variant="ghost" 
+                className="h-auto p-2 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-white/10 dark:hover:bg-white/5 transition-all duration-300 interactive"
+                data-testid="legal-privacy"
+              >
+                Privacy Policy
+              </Button>
+            </Link>
+            <Link href="/terms-of-service">
+              <Button 
+                variant="ghost" 
+                className="h-auto p-2 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-white/10 dark:hover:bg-white/5 transition-all duration-300 interactive"
+                data-testid="legal-terms"
+              >
+                Terms of Service
+              </Button>
+            </Link>
+            <Link href="/support">
+              <Button 
+                variant="ghost" 
+                className="h-auto p-2 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-white/10 dark:hover:bg-white/5 transition-all duration-300 interactive"
+                data-testid="legal-support"
+              >
+                Support
+              </Button>
+            </Link>
           </div>
         </div>
 
