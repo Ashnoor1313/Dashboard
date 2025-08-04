@@ -23,6 +23,8 @@
   --destructive-foreground: hsl(60, 9.1%, 97.8%);
   --ring: hsl(20, 14.3%, 4.1%);
   --radius: 0.5rem;
+  --glass-opacity: 0.1;
+  --animation-duration: 0.3s;
   
   /* Brand Colors */
   --brand-blue: hsl(217, 91%, 60%);
@@ -36,6 +38,32 @@
   --glass-secondary: rgba(255, 255, 255, 0.1);
   --glass-border: rgba(255, 255, 255, 0.2);
   --glass-shadow: rgba(0, 0, 0, 0.1);
+}
+
+/* Theme Variants */
+[data-theme="blue-pink"] {
+  --accent-primary: 217, 91%, 60%;
+  --accent-secondary: 330, 81%, 60%;
+}
+
+[data-theme="purple-cyan"] {
+  --accent-primary: 271, 81%, 60%;
+  --accent-secondary: 187, 85%, 53%;
+}
+
+[data-theme="green-blue"] {
+  --accent-primary: 142, 76%, 36%;
+  --accent-secondary: 217, 91%, 60%;
+}
+
+[data-theme="orange-red"] {
+  --accent-primary: 24, 95%, 53%;
+  --accent-secondary: 0, 84%, 60%;
+}
+
+[data-theme="indigo-purple"] {
+  --accent-primary: 243, 75%, 59%;
+  --accent-secondary: 271, 81%, 60%;
 }
 
 .dark {

@@ -4,14 +4,24 @@ import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Slider } from "@/components/ui/slider";
 import { Badge } from "@/components/ui/badge";
-import { Palette, Monitor, Sun, Moon, Zap, Eye, Sparkles } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
+import { Palette, Monitor, Sun, Moon, Zap, Eye, Sparkles, Check } from "lucide-react";
+import { useTheme } from "./theme-provider";
 
 export function ThemeCustomizer() {
-  const [darkMode, setDarkMode] = useState(false);
+  const { 
+    darkMode, 
+    setDarkMode, 
+    accentColor, 
+    setAccentColor, 
+    glassEffect, 
+    setGlassEffect, 
+    reducedMotion, 
+    setReducedMotion 
+  } = useTheme();
+  
   const [animations, setAnimations] = useState(true);
-  const [reducedMotion, setReducedMotion] = useState(false);
-  const [glassEffect, setGlassEffect] = useState(100);
-  const [accentColor, setAccentColor] = useState("blue-pink");
+  const { toast } = useToast();
 
   const colorThemes = [
     { id: "blue-pink", name: "Ocean Sunset", colors: ["from-blue-500", "to-pink-500"], preview: "bg-gradient-to-r from-blue-500 to-pink-500" },
@@ -22,22 +32,13 @@ export function ThemeCustomizer() {
   ];
 
   const applyTheme = () => {
-    // Apply dark mode
-    if (darkMode) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-
-    // Apply reduced motion
-    if (reducedMotion) {
-      document.documentElement.style.setProperty('--animation-duration', '0s');
-    } else {
-      document.documentElement.style.setProperty('--animation-duration', '');
-    }
-
-    // Apply glass effect intensity
-    document.documentElement.style.setProperty('--glass-opacity', `${glassEffect / 100 * 0.1}`);
+    // Theme is already applied in real-time through the ThemeProvider
+    // Show success feedback
+    toast({
+      title: "Theme Applied!",
+      description: "Your customization settings have been saved.",
+      duration: 3000,
+    });
   };
 
   return (

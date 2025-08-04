@@ -2,6 +2,14 @@
 
 This is a marketing analytics dashboard application called "ADmyBRAND Insights" built with a full-stack TypeScript architecture. The application provides real-time marketing performance monitoring, campaign management, and data visualization capabilities. It features a modern React frontend with shadcn/ui components, an Express.js backend, and uses Drizzle ORM for database operations with PostgreSQL.
 
+## Recent Updates (January 2025)
+- ✅ Implemented comprehensive Data Management features with export hub for CSV/PDF/Excel formats
+- ✅ Added Team Collaboration system with real-time discussions and member management
+- ✅ Created advanced Theme Customization with dark/light mode, color themes, and accessibility options
+- ✅ Built Global Search functionality for finding metrics, charts, and insights instantly
+- ✅ Optimized for Vercel deployment with production-ready configuration
+- ✅ Enhanced glassmorphism design with customizable transparency effects
+
 # User Preferences
 
 Preferred communication style: Simple, everyday language.
@@ -91,3 +99,24 @@ The server-side uses **Express.js** with TypeScript in ESM format:
 ## Replit-Specific Dependencies
 - **@replit/vite-plugin-runtime-error-modal**: Development error overlay
 - **@replit/vite-plugin-cartographer**: Development tooling for Replit environment
+
+# Deployment Configuration
+
+## Vercel Deployment
+The application is configured for seamless Vercel deployment with the following files:
+- `vercel.json`: Deployment configuration for static hosting
+- `.vercelignore`: Files excluded from deployment
+- `README.md`: Comprehensive documentation
+- Production build optimizations with code splitting
+
+## Build Process
+- **Client Build**: `vite build` - Creates optimized static assets
+- **Server Build**: `esbuild` - Bundles server code for production
+- **Assets**: Optimized for CDN delivery with gzip compression
+- **Code Splitting**: Vendor, UI, charts, and utilities separated for better caching
+
+## Performance Optimizations
+- Bundle size optimization with manual chunks
+- Tree shaking for unused code elimination
+- CSS optimization with Tailwind purging
+- Image optimization and lazy loading ready
