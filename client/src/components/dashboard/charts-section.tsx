@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, PieChart, Pie, Cell } from "recharts";
@@ -8,11 +9,14 @@ const COLORS = ["hsl(217, 91%, 60%)", "hsl(330, 81%, 60%)", "hsl(280, 87%, 65%)"
 const revenueData = mockChartData.revenue.labels.map((label, index) => ({
   month: label,
   revenue: mockChartData.revenue.data[index],
+  profit: Math.round(mockChartData.revenue.data[index] * 0.3), // 30% profit margin
 }));
 
 const channelData = mockChartData.channels.labels.map((label, index) => ({
   channel: label,
   traffic: mockChartData.channels.data[index],
+  conversions: Math.round(mockChartData.channels.data[index] * 0.15), // 15% conversion rate
+  cost: Math.round(mockChartData.channels.data[index] * 2.5), // Cost per acquisition
 }));
 
 const conversionData = mockChartData.conversions.labels.map((label, index) => ({
@@ -21,6 +25,9 @@ const conversionData = mockChartData.conversions.labels.map((label, index) => ({
 }));
 
 export function ChartsSection() {
+  const [revenueView, setRevenueView] = useState<'revenue' | 'profit'>('revenue');
+  const [channelView, setChannelView] = useState<'traffic' | 'conversions' | 'cost'>('traffic');
+
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
       <Card data-testid="chart-revenue" className="glass-card hover:glass-intense transition-all duration-500 group relative overflow-hidden texture-noise animate-bounce-in card-stack interactive">
@@ -37,10 +44,30 @@ export function ChartsSection() {
               <p className="text-sm text-gray-600 dark:text-gray-300 font-medium">Monthly revenue performance</p>
             </div>
             <div className="flex space-x-2">
-              <Button variant="secondary" size="sm" className="glass rounded-full bg-blue-500/20 text-blue-700 dark:text-blue-300 border-blue-300/30 hover:bg-blue-500/30">
+              <Button 
+                variant={revenueView === 'revenue' ? 'secondary' : 'ghost'} 
+                size="sm" 
+                onClick={() => setRevenueView('revenue')}
+                className={`glass rounded-full transition-all duration-300 ${
+                  revenueView === 'revenue' 
+                    ? 'bg-blue-500/20 text-blue-700 dark:text-blue-300 border-blue-300/30' 
+                    : 'hover:bg-white/20 dark:hover:bg-white/10'
+                }`}
+                data-testid="revenue-toggle"
+              >
                 Revenue
               </Button>
-              <Button variant="ghost" size="sm" className="glass-card rounded-full hover:bg-white/20 dark:hover:bg-white/10">
+              <Button 
+                variant={revenueView === 'profit' ? 'secondary' : 'ghost'} 
+                size="sm" 
+                onClick={() => setRevenueView('profit')}
+                className={`glass rounded-full transition-all duration-300 ${
+                  revenueView === 'profit' 
+                    ? 'bg-pink-500/20 text-pink-700 dark:text-pink-300 border-pink-300/30' 
+                    : 'hover:bg-white/20 dark:hover:bg-white/10'
+                }`}
+                data-testid="profit-toggle"
+              >
                 Profit
               </Button>
             </div>
@@ -59,7 +86,7 @@ export function ChartsSection() {
                   tick={{ fill: 'currentColor', fontSize: 12 }}
                 />
                 <Tooltip 
-                  formatter={(value) => [`$${value.toLocaleString()}`, "Revenue"]}
+                  formatter={(value) => [`$${value.toLocaleString()}`, revenueView === 'revenue' ? "Revenue" : "Profit"]}
                   contentStyle={{ 
                     background: 'rgba(255,255,255,0.1)', 
                     backdropFilter: 'blur(16px)',
@@ -69,16 +96,28 @@ export function ChartsSection() {
                 />
                 <Line 
                   type="monotone" 
-                  dataKey="revenue" 
-                  stroke="url(#revenueGradient)" 
+                  dataKey={revenueView} 
+                  stroke={`url(#${revenueView}Gradient)`} 
                   strokeWidth={3}
-                  dot={{ fill: 'hsl(217, 91%, 60%)', strokeWidth: 2, r: 4 }}
-                  activeDot={{ r: 6, stroke: 'hsl(217, 91%, 60%)', strokeWidth: 2 }}
+                  dot={{ 
+                    fill: revenueView === 'revenue' ? 'hsl(217, 91%, 60%)' : 'hsl(330, 81%, 60%)', 
+                    strokeWidth: 2, 
+                    r: 4 
+                  }}
+                  activeDot={{ 
+                    r: 6, 
+                    stroke: revenueView === 'revenue' ? 'hsl(217, 91%, 60%)' : 'hsl(330, 81%, 60%)', 
+                    strokeWidth: 2 
+                  }}
                 />
                 <defs>
                   <linearGradient id="revenueGradient" x1="0" y1="0" x2="1" y2="0">
                     <stop offset="0%" stopColor="hsl(217, 91%, 60%)" />
                     <stop offset="100%" stopColor="hsl(330, 81%, 60%)" />
+                  </linearGradient>
+                  <linearGradient id="profitGradient" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stopColor="hsl(330, 81%, 60%)" />
+                    <stop offset="100%" stopColor="hsl(217, 91%, 60%)" />
                   </linearGradient>
                 </defs>
               </LineChart>
@@ -98,11 +137,49 @@ export function ChartsSection() {
               <CardTitle className="text-xl font-bold bg-gradient-to-r from-gray-900 to-gray-700 dark:from-white dark:to-gray-300 bg-clip-text text-transparent">
                 Channel Performance
               </CardTitle>
-              <p className="text-sm text-gray-600 dark:text-gray-300 font-medium">Traffic by marketing channel</p>
+              <p className="text-sm text-gray-600 dark:text-gray-300 font-medium">Marketing channel metrics</p>
             </div>
-            <Button variant="ghost" size="sm" className="glass-card w-8 h-8 p-0 hover:bg-white/20 dark:hover:bg-white/10">
-              ⋮
-            </Button>
+            <div className="flex space-x-2">
+              <Button 
+                variant={channelView === 'traffic' ? 'secondary' : 'ghost'} 
+                size="sm" 
+                onClick={() => setChannelView('traffic')}
+                className={`glass rounded-full transition-all duration-300 ${
+                  channelView === 'traffic' 
+                    ? 'bg-blue-500/20 text-blue-700 dark:text-blue-300 border-blue-300/30' 
+                    : 'hover:bg-white/20 dark:hover:bg-white/10'
+                }`}
+                data-testid="traffic-toggle"
+              >
+                Traffic
+              </Button>
+              <Button 
+                variant={channelView === 'conversions' ? 'secondary' : 'ghost'} 
+                size="sm" 
+                onClick={() => setChannelView('conversions')}
+                className={`glass rounded-full transition-all duration-300 ${
+                  channelView === 'conversions' 
+                    ? 'bg-pink-500/20 text-pink-700 dark:text-pink-300 border-pink-300/30' 
+                    : 'hover:bg-white/20 dark:hover:bg-white/10'
+                }`}
+                data-testid="conversions-toggle"
+              >
+                Conversions
+              </Button>
+              <Button 
+                variant={channelView === 'cost' ? 'secondary' : 'ghost'} 
+                size="sm" 
+                onClick={() => setChannelView('cost')}
+                className={`glass rounded-full transition-all duration-300 ${
+                  channelView === 'cost' 
+                    ? 'bg-purple-500/20 text-purple-700 dark:text-purple-300 border-purple-300/30' 
+                    : 'hover:bg-white/20 dark:hover:bg-white/10'
+                }`}
+                data-testid="cost-toggle"
+              >
+                Cost
+              </Button>
+            </div>
           </div>
         </CardHeader>
         <CardContent className="relative z-10">
@@ -113,6 +190,10 @@ export function ChartsSection() {
                 <XAxis dataKey="channel" axisLine={false} tickLine={false} tick={{ fill: 'currentColor', fontSize: 11 }} />
                 <YAxis axisLine={false} tickLine={false} tick={{ fill: 'currentColor', fontSize: 12 }} />
                 <Tooltip 
+                  formatter={(value) => [
+                    channelView === 'cost' ? `$${value.toLocaleString()}` : value.toLocaleString(), 
+                    channelView === 'traffic' ? 'Traffic' : channelView === 'conversions' ? 'Conversions' : 'Cost'
+                  ]}
                   contentStyle={{ 
                     background: 'rgba(255,255,255,0.1)', 
                     backdropFilter: 'blur(16px)',
@@ -120,11 +201,23 @@ export function ChartsSection() {
                     borderRadius: '8px'
                   }}
                 />
-                <Bar dataKey="traffic" fill="url(#channelGradient)" radius={[6, 6, 0, 0]} />
+                <Bar 
+                  dataKey={channelView} 
+                  fill={`url(#${channelView}ChannelGradient)`} 
+                  radius={[6, 6, 0, 0]} 
+                />
                 <defs>
-                  <linearGradient id="channelGradient" x1="0" y1="0" x2="0" y2="1">
+                  <linearGradient id="trafficChannelGradient" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stopColor="hsl(217, 91%, 60%)" />
                     <stop offset="100%" stopColor="hsl(330, 81%, 60%)" />
+                  </linearGradient>
+                  <linearGradient id="conversionsChannelGradient" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="hsl(330, 81%, 60%)" />
+                    <stop offset="100%" stopColor="hsl(280, 87%, 65%)" />
+                  </linearGradient>
+                  <linearGradient id="costChannelGradient" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="hsl(280, 87%, 65%)" />
+                    <stop offset="100%" stopColor="hsl(195, 85%, 55%)" />
                   </linearGradient>
                 </defs>
               </BarChart>
