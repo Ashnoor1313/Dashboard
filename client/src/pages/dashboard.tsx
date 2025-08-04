@@ -40,7 +40,17 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="p-6" data-testid="dashboard-content">
+    <div className="p-6 texture-noise animate-fade-in" data-testid="dashboard-content">
+      {/* Dashboard Hero Section */}
+      <div className="mb-8 animate-slide-up">
+        <h1 className="text-4xl font-bold bg-gradient-to-r from-gray-900 via-blue-800 to-violet-800 dark:from-white dark:via-blue-200 dark:to-violet-200 bg-clip-text text-transparent mb-2 animate-shimmer">
+          Dashboard Overview
+        </h1>
+        <p className="text-gray-600 dark:text-gray-300 text-lg font-medium">
+          Track your marketing performance in real-time
+        </p>
+      </div>
+
       <MetricsGrid />
       <ChartsSection />
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">

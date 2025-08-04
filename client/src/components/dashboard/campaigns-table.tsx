@@ -63,9 +63,10 @@ export function CampaignsTable() {
   };
 
   return (
-    <Card data-testid="campaigns-table" className="glass-card hover:glass-intense transition-all duration-500 relative overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-blue-400/5 to-violet-400/5 rounded-full filter blur-3xl" />
+    <Card data-testid="campaigns-table" className="glass-card hover:glass-intense transition-all duration-500 relative overflow-hidden texture-noise animate-bounce-in card-stack interactive">
+      {/* Enhanced background decoration */}
+      <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-blue-400/5 to-violet-400/5 rounded-full filter blur-3xl animate-float" />
+      <div className="absolute bottom-0 left-0 w-48 h-48 bg-gradient-to-tr from-emerald-400/3 to-cyan-400/3 rounded-full filter blur-2xl animate-float" style={{ animationDelay: '2s' }} />
       
       <CardHeader className="relative z-10">
         <div className="flex items-center justify-between">
@@ -114,7 +115,7 @@ export function CampaignsTable() {
       </CardHeader>
 
       <CardContent className="p-0 relative z-10">
-        <div className="overflow-x-auto glass-card rounded-lg m-4">
+        <div className="overflow-x-auto glass-card rounded-lg m-4 texture-noise animate-shimmer">
           <Table>
             <TableHeader>
               <TableRow className="border-b border-white/10 dark:border-white/5">

@@ -1,5 +1,8 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
+import { useToast } from "@/hooks/use-toast";
 import { Link } from "wouter";
 import { 
   Github, 
@@ -13,12 +16,75 @@ import {
   Shield,
   Globe,
   Users,
-  ChevronUp
+  ChevronUp,
+  ExternalLink,
+  Check
 } from "lucide-react";
 
 const Footer = () => {
+  const [email, setEmail] = useState("");
+  const [isSubscribed, setIsSubscribed] = useState(false);
+  const { toast } = useToast();
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleNewsletterSignup = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email) {
+      toast({
+        title: "Email required",
+        description: "Please enter your email address to subscribe.",
+        variant: "destructive"
+      });
+      return;
+    }
+    
+    // Simulate API call
+    setTimeout(() => {
+      setIsSubscribed(true);
+      toast({
+        title: "Successfully subscribed!",
+        description: "You'll receive our latest insights and updates.",
+      });
+      setEmail("");
+      
+      // Reset after 3 seconds
+      setTimeout(() => setIsSubscribed(false), 3000);
+    }, 500);
+  };
+
+  const handleSocialClick = (platform: string) => {
+    toast({
+      title: `Opening ${platform}`,
+      description: `Redirecting to our ${platform} page...`,
+    });
+    // In a real app, these would be actual social media links
+    window.open(`https://${platform.toLowerCase()}.com/admybrand`, '_blank');
+  };
+
+  const handleContactClick = (type: string, value: string) => {
+    if (type === 'email') {
+      window.location.href = `mailto:${value}`;
+    } else if (type === 'phone') {
+      window.location.href = `tel:${value}`;
+    } else if (type === 'map') {
+      window.open('https://maps.google.com/?q=San+Francisco,+CA', '_blank');
+    }
+    
+    toast({
+      title: `Opening ${type}`,
+      description: `Launching ${type} application...`,
+    });
+  };
+
+  const handleLegalClick = (page: string) => {
+    toast({
+      title: `${page}`,
+      description: `Opening ${page.toLowerCase()} page...`,
+    });
+    // In a real app, these would navigate to actual legal pages
   };
 
   return (
@@ -48,14 +114,32 @@ const Footer = () => {
               Transform your data into actionable marketing strategies.
             </p>
             <div className="flex space-x-3">
-              <Button variant="ghost" size="sm" className="glass-card w-9 h-9 p-0 hover:bg-white/20 dark:hover:bg-white/10">
-                <Twitter className="h-4 w-4 text-gray-600 dark:text-gray-300" />
+              <Button 
+                variant="ghost" 
+                size="sm" 
+                onClick={() => handleSocialClick('Twitter')}
+                className="glass-card w-9 h-9 p-0 hover:bg-blue-500/20 dark:hover:bg-blue-500/10 btn-hover-glow animate-bounce-in stagger-1 interactive"
+                data-testid="social-twitter"
+              >
+                <Twitter className="h-4 w-4 text-gray-600 dark:text-gray-300 hover:text-blue-500 transition-colors" />
               </Button>
-              <Button variant="ghost" size="sm" className="glass-card w-9 h-9 p-0 hover:bg-white/20 dark:hover:bg-white/10">
-                <Linkedin className="h-4 w-4 text-gray-600 dark:text-gray-300" />
+              <Button 
+                variant="ghost" 
+                size="sm" 
+                onClick={() => handleSocialClick('LinkedIn')}
+                className="glass-card w-9 h-9 p-0 hover:bg-blue-600/20 dark:hover:bg-blue-600/10 btn-hover-glow animate-bounce-in stagger-2 interactive"
+                data-testid="social-linkedin"
+              >
+                <Linkedin className="h-4 w-4 text-gray-600 dark:text-gray-300 hover:text-blue-600 transition-colors" />
               </Button>
-              <Button variant="ghost" size="sm" className="glass-card w-9 h-9 p-0 hover:bg-white/20 dark:hover:bg-white/10">
-                <Github className="h-4 w-4 text-gray-600 dark:text-gray-300" />
+              <Button 
+                variant="ghost" 
+                size="sm" 
+                onClick={() => handleSocialClick('GitHub')}
+                className="glass-card w-9 h-9 p-0 hover:bg-gray-600/20 dark:hover:bg-gray-400/10 btn-hover-glow animate-bounce-in stagger-3 interactive"
+                data-testid="social-github"
+              >
+                <Github className="h-4 w-4 text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-gray-200 transition-colors" />
               </Button>
             </div>
           </div>
@@ -105,36 +189,68 @@ const Footer = () => {
           <div className="space-y-4">
             <h3 className="font-semibold text-gray-900 dark:text-white">Contact Us</h3>
             <div className="space-y-3">
-              <div className="flex items-center space-x-3">
-                <Mail className="h-4 w-4 text-blue-500" />
-                <span className="text-sm text-gray-600 dark:text-gray-300">hello@admybrand.com</span>
-              </div>
-              <div className="flex items-center space-x-3">
-                <Phone className="h-4 w-4 text-blue-500" />
-                <span className="text-sm text-gray-600 dark:text-gray-300">+1 (555) 123-4567</span>
-              </div>
-              <div className="flex items-center space-x-3">
-                <MapPin className="h-4 w-4 text-blue-500" />
-                <span className="text-sm text-gray-600 dark:text-gray-300">San Francisco, CA</span>
-              </div>
+              <button 
+                onClick={() => handleContactClick('email', 'hello@admybrand.com')}
+                className="flex items-center space-x-3 w-full text-left p-2 rounded-lg hover:bg-white/10 dark:hover:bg-white/5 transition-all duration-300 interactive"
+                data-testid="contact-email"
+              >
+                <Mail className="h-4 w-4 text-blue-500 animate-pulse-glow" />
+                <span className="text-sm text-gray-600 dark:text-gray-300 hover:text-blue-500 transition-colors">hello@admybrand.com</span>
+                <ExternalLink className="h-3 w-3 text-gray-400 ml-auto opacity-0 group-hover:opacity-100 transition-opacity" />
+              </button>
+              <button 
+                onClick={() => handleContactClick('phone', '+1 (555) 123-4567')}
+                className="flex items-center space-x-3 w-full text-left p-2 rounded-lg hover:bg-white/10 dark:hover:bg-white/5 transition-all duration-300 interactive"
+                data-testid="contact-phone"
+              >
+                <Phone className="h-4 w-4 text-green-500 animate-wave" />
+                <span className="text-sm text-gray-600 dark:text-gray-300 hover:text-green-500 transition-colors">+1 (555) 123-4567</span>
+                <ExternalLink className="h-3 w-3 text-gray-400 ml-auto opacity-0 group-hover:opacity-100 transition-opacity" />
+              </button>
+              <button 
+                onClick={() => handleContactClick('map', 'San Francisco, CA')}
+                className="flex items-center space-x-3 w-full text-left p-2 rounded-lg hover:bg-white/10 dark:hover:bg-white/5 transition-all duration-300 interactive"
+                data-testid="contact-location"
+              >
+                <MapPin className="h-4 w-4 text-violet-500 animate-bounce" />
+                <span className="text-sm text-gray-600 dark:text-gray-300 hover:text-violet-500 transition-colors">San Francisco, CA</span>
+                <ExternalLink className="h-3 w-3 text-gray-400 ml-auto opacity-0 group-hover:opacity-100 transition-opacity" />
+              </button>
             </div>
             
             {/* Newsletter Signup */}
-            <div className="glass-card rounded-lg p-4 mt-4">
-              <h4 className="font-medium text-gray-900 dark:text-white mb-2">Stay Updated</h4>
+            <div className="glass-card rounded-lg p-4 mt-4 texture-noise animate-shimmer">
+              <h4 className="font-medium text-gray-900 dark:text-white mb-2 flex items-center">
+                Stay Updated
+                {isSubscribed && <Check className="h-4 w-4 text-green-500 ml-2 animate-bounce-in" />}
+              </h4>
               <p className="text-xs text-gray-600 dark:text-gray-300 mb-3">
                 Get the latest insights and product updates
               </p>
-              <div className="flex space-x-2">
-                <input 
+              <form onSubmit={handleNewsletterSignup} className="flex space-x-2">
+                <Input 
                   type="email" 
                   placeholder="Your email"
-                  className="flex-1 px-3 py-2 text-sm bg-white/50 dark:bg-gray-800/50 border border-white/20 dark:border-white/10 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  disabled={isSubscribed}
+                  className="flex-1 glass-card border-white/20 dark:border-white/10 text-sm bg-transparent focus:ring-2 focus:ring-blue-500 transition-all duration-300"
+                  data-testid="newsletter-email"
                 />
-                <Button size="sm" className="bg-gradient-to-r from-blue-500 to-violet-500 text-white px-4">
-                  Subscribe
+                <Button 
+                  type="submit"
+                  size="sm" 
+                  disabled={isSubscribed}
+                  className="bg-gradient-to-r from-blue-500 to-violet-500 text-white px-4 btn-hover-glow animate-gradient hover:scale-105 transition-all duration-300"
+                  data-testid="newsletter-subscribe"
+                >
+                  {isSubscribed ? (
+                    <Check className="h-4 w-4" />
+                  ) : (
+                    "Subscribe"
+                  )}
                 </Button>
-              </div>
+              </form>
             </div>
           </div>
         </div>
@@ -150,13 +266,28 @@ const Footer = () => {
           </div>
           
           <div className="flex items-center space-x-6 text-sm">
-            <Button variant="ghost" className="h-auto p-0 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">
+            <Button 
+              variant="ghost" 
+              onClick={() => handleLegalClick('Privacy Policy')}
+              className="h-auto p-2 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-white/10 dark:hover:bg-white/5 transition-all duration-300 interactive"
+              data-testid="legal-privacy"
+            >
               Privacy Policy
             </Button>
-            <Button variant="ghost" className="h-auto p-0 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">
+            <Button 
+              variant="ghost" 
+              onClick={() => handleLegalClick('Terms of Service')}
+              className="h-auto p-2 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-white/10 dark:hover:bg-white/5 transition-all duration-300 interactive"
+              data-testid="legal-terms"
+            >
               Terms of Service
             </Button>
-            <Button variant="ghost" className="h-auto p-0 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">
+            <Button 
+              variant="ghost" 
+              onClick={() => handleLegalClick('Support')}
+              className="h-auto p-2 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-white/10 dark:hover:bg-white/5 transition-all duration-300 interactive"
+              data-testid="legal-support"
+            >
               Support
             </Button>
           </div>
@@ -165,10 +296,10 @@ const Footer = () => {
         {/* Scroll to Top Button */}
         <Button
           onClick={scrollToTop}
-          className="fixed bottom-6 right-6 glass-card bg-gradient-to-r from-blue-500 to-violet-500 text-white w-12 h-12 rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 z-50"
+          className="fixed bottom-6 right-6 glass-card bg-gradient-to-r from-blue-500 to-violet-500 text-white w-12 h-12 rounded-full shadow-lg hover:shadow-xl hover:scale-110 transition-all duration-300 z-50 btn-hover-glow animate-bounce-in animate-pulse-glow"
           data-testid="scroll-to-top"
         >
-          <ChevronUp className="h-5 w-5" />
+          <ChevronUp className="h-5 w-5 animate-bounce" />
         </Button>
       </div>
     </footer>

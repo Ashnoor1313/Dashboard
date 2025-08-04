@@ -47,15 +47,15 @@ export function MetricsGrid() {
       {metrics.map((metric, index) => (
         <Card 
           key={metric.title} 
-          className="glass-card hover:glass-intense transition-all duration-500 animate-slide-up group hover:scale-105 hover:shadow-2xl relative overflow-hidden"
+          className={`glass-card hover:glass-intense transition-all duration-500 animate-bounce-in group hover:scale-105 hover:shadow-2xl relative overflow-hidden texture-noise interactive card-stack stagger-${index + 1}`}
           data-testid={metric.testId}
-          style={{ animationDelay: `${index * 100}ms` }}
         >
-          {/* Subtle gradient overlay */}
-          <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent pointer-events-none" />
+          {/* Enhanced gradient overlay with shimmer */}
+          <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent pointer-events-none animate-shimmer" />
           
-          {/* Floating background elements */}
-          <div className="absolute -top-4 -right-4 w-24 h-24 bg-gradient-to-br from-blue-400/10 to-violet-400/10 rounded-full filter blur-xl group-hover:scale-150 transition-transform duration-700" />
+          {/* Multiple floating background elements */}
+          <div className="absolute -top-4 -right-4 w-24 h-24 bg-gradient-to-br from-blue-400/10 to-violet-400/10 rounded-full filter blur-xl group-hover:scale-150 transition-transform duration-700 animate-float" />
+          <div className="absolute -bottom-2 -left-2 w-16 h-16 bg-gradient-to-tr from-emerald-400/5 to-cyan-400/5 rounded-full filter blur-lg animate-float" style={{ animationDelay: '3s' }} />
           
           <CardContent className="p-6 relative z-10">
             <div className="flex items-center justify-between">
@@ -79,10 +79,10 @@ export function MetricsGrid() {
                 </div>
               </div>
               <div className="relative">
-                <div className={`w-14 h-14 bg-gradient-to-br ${metric.color} rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-xl group-hover:scale-110 transition-all duration-300 relative overflow-hidden`}>
-                  {/* Icon glow effect */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent rounded-xl" />
-                  <metric.icon className="h-7 w-7 text-white relative z-10" />
+                <div className={`w-14 h-14 bg-gradient-to-br ${metric.color} rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-xl group-hover:scale-110 transition-all duration-500 relative overflow-hidden animate-pulse-glow btn-hover-glow`}>
+                  {/* Enhanced icon glow effect */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-white/30 to-transparent rounded-xl animate-shimmer" />
+                  <metric.icon className="h-7 w-7 text-white relative z-10 animate-wave group-hover:animate-bounce" />
                 </div>
                 {/* Pulsing ring effect */}
                 <div className="absolute inset-0 rounded-xl border-2 border-transparent group-hover:border-current group-hover:animate-ping opacity-75" style={{ borderColor: `hsl(${metric.color.split('to-')[1].split('-')[1]}-500)` }} />

@@ -23,9 +23,10 @@ const conversionData = mockChartData.conversions.labels.map((label, index) => ({
 export function ChartsSection() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-      <Card data-testid="chart-revenue" className="glass-card hover:glass-intense transition-all duration-500 group relative overflow-hidden">
-        {/* Background decorative elements */}
-        <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-blue-400/10 to-violet-400/10 rounded-full filter blur-2xl group-hover:scale-150 transition-transform duration-700" />
+      <Card data-testid="chart-revenue" className="glass-card hover:glass-intense transition-all duration-500 group relative overflow-hidden texture-noise animate-bounce-in card-stack interactive">
+        {/* Enhanced background decorative elements */}
+        <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-blue-400/10 to-violet-400/10 rounded-full filter blur-2xl group-hover:scale-150 transition-transform duration-700 animate-float" />
+        <div className="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr from-emerald-400/5 to-cyan-400/5 rounded-full filter blur-xl animate-float" style={{ animationDelay: '2s' }} />
         
         <CardHeader className="relative z-10">
           <div className="flex items-center justify-between">
@@ -86,9 +87,10 @@ export function ChartsSection() {
         </CardContent>
       </Card>
 
-      <Card data-testid="chart-channels" className="glass-card hover:glass-intense transition-all duration-500 group relative overflow-hidden">
-        {/* Background decorative elements */}
-        <div className="absolute bottom-0 left-0 w-32 h-32 bg-gradient-to-tr from-emerald-400/10 to-cyan-400/10 rounded-full filter blur-2xl group-hover:scale-150 transition-transform duration-700" />
+      <Card data-testid="chart-channels" className="glass-card hover:glass-intense transition-all duration-500 group relative overflow-hidden texture-noise animate-bounce-in card-stack interactive stagger-2">
+        {/* Enhanced background decorative elements */}
+        <div className="absolute bottom-0 left-0 w-32 h-32 bg-gradient-to-tr from-emerald-400/10 to-cyan-400/10 rounded-full filter blur-2xl group-hover:scale-150 transition-transform duration-700 animate-float" />
+        <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-bl from-violet-400/8 to-pink-400/8 rounded-full filter blur-lg animate-float" style={{ animationDelay: '1.5s' }} />
         
         <CardHeader className="relative z-10">
           <div className="flex items-center justify-between">
@@ -131,9 +133,10 @@ export function ChartsSection() {
         </CardContent>
       </Card>
 
-      <Card data-testid="chart-conversions" className="glass-card hover:glass-intense transition-all duration-500 group relative overflow-hidden lg:col-span-1">
-        {/* Background decorative elements */}
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-40 h-40 bg-gradient-to-r from-violet-400/10 to-pink-400/10 rounded-full filter blur-2xl group-hover:scale-125 transition-transform duration-700" />
+      <Card data-testid="chart-conversions" className="glass-card hover:glass-intense transition-all duration-500 group relative overflow-hidden lg:col-span-1 texture-noise animate-bounce-in card-stack interactive stagger-3">
+        {/* Enhanced background decorative elements */}
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-40 h-40 bg-gradient-to-r from-violet-400/10 to-pink-400/10 rounded-full filter blur-2xl group-hover:scale-125 transition-transform duration-700 animate-float" />
+        <div className="absolute top-0 left-0 w-24 h-24 bg-gradient-to-br from-amber-400/5 to-orange-400/5 rounded-full filter blur-xl animate-float" style={{ animationDelay: '4s' }} />
         
         <CardHeader className="relative z-10">
           <CardTitle className="text-xl font-bold bg-gradient-to-r from-gray-900 to-gray-700 dark:from-white dark:to-gray-300 bg-clip-text text-transparent">
