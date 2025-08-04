@@ -8,8 +8,8 @@ const metrics = [
     value: `$${mockMetrics.revenue.toLocaleString()}`,
     change: `+${mockMetrics.revenueGrowth}%`,
     icon: DollarSign,
-    color: "from-emerald-500 to-emerald-600",
-    bgColor: "bg-emerald-50 dark:bg-emerald-900/20",
+    color: "from-blue-500 to-blue-600",
+    bgColor: "bg-blue-50 dark:bg-blue-900/20",
     testId: "metric-revenue"
   },
   {
@@ -26,8 +26,8 @@ const metrics = [
     value: mockMetrics.conversions.toLocaleString(),
     change: `+${mockMetrics.conversionsGrowth}%`,
     icon: BarChart3,
-    color: "from-violet-500 to-violet-600",
-    bgColor: "bg-violet-50 dark:bg-violet-900/20",
+    color: "from-pink-500 to-pink-600", 
+    bgColor: "bg-pink-50 dark:bg-pink-900/20",
     testId: "metric-conversions"
   },
   {
@@ -35,8 +35,8 @@ const metrics = [
     value: `${mockMetrics.growthRate}%`,
     change: `+${mockMetrics.growthRateChange}%`,
     icon: TrendingUp,
-    color: "from-amber-500 to-amber-600",
-    bgColor: "bg-amber-50 dark:bg-amber-900/20",
+    color: "from-blue-400 to-pink-500",
+    bgColor: "bg-gradient-to-br from-blue-50 to-pink-50 dark:from-blue-900/20 dark:to-pink-900/20",
     testId: "metric-growth"
   },
 ];

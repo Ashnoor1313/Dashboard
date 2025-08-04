@@ -53,28 +53,28 @@ export function RealTimeStats() {
           </div>
           <div className="text-center glass-card rounded-xl p-4 hover:bg-white/20 dark:hover:bg-white/5 transition-all duration-300 group/stat interactive texture-noise animate-bounce-in card-stack btn-hover-glow stagger-2" data-testid="realtime-page-views">
             <div className="relative">
-              <p className="text-3xl font-bold bg-gradient-to-r from-emerald-600 to-cyan-600 bg-clip-text text-transparent group-hover/stat:scale-110 transition-transform duration-300 animate-pulse-glow">
+              <p className="text-3xl font-bold bg-gradient-to-r from-pink-600 to-blue-600 bg-clip-text text-transparent group-hover/stat:scale-110 transition-transform duration-300 animate-pulse-glow">
                 {realtimeData.pageViews.toLocaleString()}
               </p>
-              <div className="absolute inset-0 bg-gradient-to-r from-emerald-400/20 to-cyan-400/20 rounded-lg opacity-0 group-hover/stat:opacity-100 transition-opacity blur-xl animate-shimmer" />
+              <div className="absolute inset-0 bg-gradient-to-r from-pink-400/20 to-blue-400/20 rounded-lg opacity-0 group-hover/stat:opacity-100 transition-opacity blur-xl animate-shimmer" />
             </div>
             <p className="text-sm text-gray-600 dark:text-gray-300 font-medium mt-2">Page Views</p>
           </div>
-          <div className="text-center glass-card rounded-xl p-4 hover:bg-white/20 dark:hover:bg-white/5 transition-all duration-300 group/stat" data-testid="realtime-conversions">
+          <div className="text-center glass-card rounded-xl p-4 hover:bg-white/20 dark:hover:bg-white/5 transition-all duration-300 group/stat interactive texture-noise animate-bounce-in card-stack btn-hover-glow stagger-3" data-testid="realtime-conversions">
             <div className="relative">
-              <p className="text-3xl font-bold bg-gradient-to-r from-amber-600 to-orange-600 bg-clip-text text-transparent group-hover/stat:scale-110 transition-transform duration-300">
+              <p className="text-3xl font-bold bg-gradient-to-r from-blue-400 to-pink-600 bg-clip-text text-transparent group-hover/stat:scale-110 transition-transform duration-300">
                 {realtimeData.conversions}
               </p>
-              <div className="absolute inset-0 bg-gradient-to-r from-amber-400/20 to-orange-400/20 rounded-lg opacity-0 group-hover/stat:opacity-100 transition-opacity blur-xl" />
+              <div className="absolute inset-0 bg-gradient-to-r from-blue-400/20 to-pink-400/20 rounded-lg opacity-0 group-hover/stat:opacity-100 transition-opacity blur-xl" />
             </div>
             <p className="text-sm text-gray-600 dark:text-gray-300 font-medium mt-2">Conversions</p>
           </div>
-          <div className="text-center glass-card rounded-xl p-4 hover:bg-white/20 dark:hover:bg-white/5 transition-all duration-300 group/stat" data-testid="realtime-bounce-rate">
+          <div className="text-center glass-card rounded-xl p-4 hover:bg-white/20 dark:hover:bg-white/5 transition-all duration-300 group/stat interactive texture-noise animate-bounce-in card-stack btn-hover-glow stagger-4" data-testid="realtime-bounce-rate">
             <div className="relative">
-              <p className="text-3xl font-bold bg-gradient-to-r from-pink-600 to-rose-600 bg-clip-text text-transparent group-hover/stat:scale-110 transition-transform duration-300">
+              <p className="text-3xl font-bold bg-gradient-to-r from-pink-600 to-blue-400 bg-clip-text text-transparent group-hover/stat:scale-110 transition-transform duration-300">
                 {realtimeData.bounceRate.toFixed(1)}%
               </p>
-              <div className="absolute inset-0 bg-gradient-to-r from-pink-400/20 to-rose-400/20 rounded-lg opacity-0 group-hover/stat:opacity-100 transition-opacity blur-xl" />
+              <div className="absolute inset-0 bg-gradient-to-r from-pink-400/20 to-blue-400/20 rounded-lg opacity-0 group-hover/stat:opacity-100 transition-opacity blur-xl" />
             </div>
             <p className="text-sm text-gray-600 dark:text-gray-300 font-medium mt-2">Bounce Rate</p>
           </div>

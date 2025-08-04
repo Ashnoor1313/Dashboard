@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, PieChart, Pie, Cell } from "recharts";
 import { mockChartData } from "@/lib/mock-data";
 
-const COLORS = ["hsl(217, 91%, 60%)", "hsl(160, 84%, 39%)", "hsl(258, 90%, 66%)"];
+const COLORS = ["hsl(217, 91%, 60%)", "hsl(330, 81%, 60%)", "hsl(280, 87%, 65%)", "hsl(195, 85%, 55%)"];
 
 const revenueData = mockChartData.revenue.labels.map((label, index) => ({
   month: label,
@@ -78,7 +78,7 @@ export function ChartsSection() {
                 <defs>
                   <linearGradient id="revenueGradient" x1="0" y1="0" x2="1" y2="0">
                     <stop offset="0%" stopColor="hsl(217, 91%, 60%)" />
-                    <stop offset="100%" stopColor="hsl(258, 90%, 66%)" />
+                    <stop offset="100%" stopColor="hsl(330, 81%, 60%)" />
                   </linearGradient>
                 </defs>
               </LineChart>
@@ -124,7 +124,7 @@ export function ChartsSection() {
                 <defs>
                   <linearGradient id="channelGradient" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stopColor="hsl(217, 91%, 60%)" />
-                    <stop offset="100%" stopColor="hsl(160, 84%, 39%)" />
+                    <stop offset="100%" stopColor="hsl(330, 81%, 60%)" />
                   </linearGradient>
                 </defs>
               </BarChart>
