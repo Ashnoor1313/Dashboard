@@ -28,7 +28,7 @@ export const metrics = pgTable("metrics", {
   revenue: decimal("revenue", { precision: 12, scale: 2 }).notNull(),
   users: integer("users").notNull(),
   conversions: integer("conversions").notNull(),
-  growthRate: decimal("growth_rate", { precision: 5, 2 }).notNull(),
+  growthRate: decimal("growth_rate", { precision: 5, scale: 2 }).notNull(),
 });
 
 export const insertUserSchema = createInsertSchema(users).pick({

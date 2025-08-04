@@ -48,11 +48,18 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="min-h-screen flex bg-gray-50 dark:bg-slate-900 transition-colors duration-300">
+    <div className="min-h-screen flex bg-gradient-to-br from-slate-100 via-blue-50 to-indigo-100 dark:from-slate-900 dark:via-slate-800 dark:to-indigo-900 transition-all duration-500">
       <Sidebar />
-      <main className="flex-1 overflow-hidden">
+      <main className="flex-1 overflow-hidden relative">
+        {/* Background decoration */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute top-20 left-20 w-72 h-72 bg-gradient-to-r from-blue-400/30 to-violet-400/30 rounded-full filter blur-3xl animate-float" />
+          <div className="absolute bottom-20 right-20 w-96 h-96 bg-gradient-to-r from-emerald-400/20 to-cyan-400/20 rounded-full filter blur-3xl animate-float" style={{ animationDelay: "2s" }} />
+          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-gradient-to-r from-violet-400/10 to-pink-400/10 rounded-full filter blur-3xl animate-float" style={{ animationDelay: "4s" }} />
+        </div>
+        
         <Header />
-        <div className="p-6 overflow-y-auto h-full" data-testid="dashboard-content">
+        <div className="p-6 overflow-y-auto h-full relative z-10" data-testid="dashboard-content">
           <MetricsGrid />
           <ChartsSection />
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">

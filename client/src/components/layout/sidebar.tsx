@@ -14,20 +14,27 @@ export function Sidebar() {
   const [location] = useLocation();
 
   return (
-    <aside className="w-64 bg-white dark:bg-slate-800 border-r border-gray-200 dark:border-slate-700 transition-colors duration-300">
-      <div className="p-6">
+    <aside className="w-64 glass border-r border-white/20 dark:border-white/10 transition-all duration-300 relative overflow-hidden">
+      {/* Background gradient overlay */}
+      <div className="absolute inset-0 bg-gradient-to-b from-white/10 to-transparent pointer-events-none" />
+      
+      <div className="p-6 relative z-10">
         <div className="flex items-center space-x-3">
-          <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-violet-500 rounded-lg flex items-center justify-center">
+          <div className="w-12 h-12 bg-gradient-to-br from-blue-500 via-violet-500 to-purple-600 rounded-xl flex items-center justify-center shadow-lg animate-glow">
             <BarChart3 className="text-white text-lg" />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-gray-900 dark:text-white">ADmyBRAND</h1>
-            <p className="text-sm text-gray-500 dark:text-gray-400">Insights</p>
+            <h1 className="text-xl font-bold bg-gradient-to-r from-gray-900 to-gray-700 dark:from-white dark:to-gray-300 bg-clip-text text-transparent">
+              ADmyBRAND
+            </h1>
+            <p className="text-sm bg-gradient-to-r from-blue-600 to-violet-600 bg-clip-text text-transparent font-medium">
+              Insights
+            </p>
           </div>
         </div>
       </div>
 
-      <nav className="px-4 pb-6">
+      <nav className="px-4 pb-6 relative z-10">
         <div className="space-y-2">
           {navigation.map((item) => {
             const isActive = location === item.href;
@@ -39,14 +46,22 @@ export function Sidebar() {
               >
                 <div
                   className={cn(
-                    "flex items-center px-3 py-2 text-sm font-medium rounded-lg transition-colors duration-200",
+                    "flex items-center px-4 py-3 text-sm font-medium rounded-xl transition-all duration-300 group relative overflow-hidden",
                     isActive
-                      ? "text-white bg-brand-blue"
-                      : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-700"
+                      ? "text-white bg-gradient-to-r from-blue-500 to-violet-500 shadow-lg shadow-blue-500/25 transform scale-105"
+                      : "text-gray-700 dark:text-gray-300 hover:bg-white/20 dark:hover:bg-white/10 hover:backdrop-blur-sm hover:shadow-md hover:transform hover:scale-102"
                   )}
                 >
-                  <item.icon className="mr-3 h-4 w-4" />
-                  {item.name}
+                  {/* Active indicator */}
+                  {isActive && (
+                    <div className="absolute inset-0 bg-gradient-to-r from-blue-400/20 to-violet-400/20 rounded-xl" />
+                  )}
+                  
+                  <item.icon className="mr-3 h-5 w-5 relative z-10" />
+                  <span className="relative z-10">{item.name}</span>
+                  
+                  {/* Hover glow effect */}
+                  <div className="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-r from-blue-400/10 to-violet-400/10" />
                 </div>
               </Link>
             );

@@ -63,39 +63,49 @@ export function CampaignsTable() {
   };
 
   return (
-    <Card data-testid="campaigns-table">
-      <CardHeader>
+    <Card data-testid="campaigns-table" className="glass-card hover:glass-intense transition-all duration-500 relative overflow-hidden">
+      {/* Background decoration */}
+      <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-blue-400/5 to-violet-400/5 rounded-full filter blur-3xl" />
+      
+      <CardHeader className="relative z-10">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Campaign Performance</h3>
-            <p className="text-sm text-gray-500 dark:text-gray-400">Detailed breakdown of all active campaigns</p>
+            <h3 className="text-2xl font-bold bg-gradient-to-r from-gray-900 to-gray-700 dark:from-white dark:to-gray-300 bg-clip-text text-transparent">
+              Campaign Performance
+            </h3>
+            <p className="text-sm text-gray-600 dark:text-gray-300 font-medium mt-1">Detailed breakdown of all active campaigns</p>
           </div>
           <div className="flex items-center space-x-3">
-            <div className="relative">
+            <div className="relative glass-card rounded-lg p-1">
               <Input
                 type="text"
                 placeholder="Search campaigns..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-10 w-64"
+                className="pl-10 w-64 border-0 bg-transparent text-gray-700 dark:text-gray-300 placeholder:text-gray-500"
                 data-testid="input-search-campaigns"
               />
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+              <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
             </div>
             
-            <Select value={statusFilter} onValueChange={setStatusFilter} data-testid="select-campaign-status">
-              <SelectTrigger className="w-40">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Campaigns</SelectItem>
-                <SelectItem value="active">Active</SelectItem>
-                <SelectItem value="paused">Paused</SelectItem>
-                <SelectItem value="completed">Completed</SelectItem>
-              </SelectContent>
-            </Select>
+            <div className="glass-card rounded-lg p-1">
+              <Select value={statusFilter} onValueChange={setStatusFilter} data-testid="select-campaign-status">
+                <SelectTrigger className="w-40 border-0 bg-transparent text-gray-700 dark:text-gray-300">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent className="glass-card border-white/20 dark:border-white/10">
+                  <SelectItem value="all">All Campaigns</SelectItem>
+                  <SelectItem value="active">Active</SelectItem>
+                  <SelectItem value="paused">Paused</SelectItem>
+                  <SelectItem value="completed">Completed</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
             
-            <Button data-testid="button-new-campaign">
+            <Button 
+              data-testid="button-new-campaign"
+              className="glass-card bg-gradient-to-r from-blue-500 to-violet-500 text-white border-0 hover:from-blue-600 hover:to-violet-600 shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300"
+            >
               <Plus className="mr-2 h-4 w-4" />
               New Campaign
             </Button>
@@ -103,13 +113,13 @@ export function CampaignsTable() {
         </div>
       </CardHeader>
 
-      <CardContent className="p-0">
-        <div className="overflow-x-auto">
+      <CardContent className="p-0 relative z-10">
+        <div className="overflow-x-auto glass-card rounded-lg m-4">
           <Table>
             <TableHeader>
-              <TableRow>
+              <TableRow className="border-b border-white/10 dark:border-white/5">
                 <TableHead 
-                  className="cursor-pointer hover:text-gray-700 dark:hover:text-gray-300"
+                  className="cursor-pointer hover:text-gray-700 dark:hover:text-gray-300 text-gray-700 dark:text-gray-300 font-semibold"
                   onClick={() => handleSort("name")}
                   data-testid="header-campaign-name"
                 >
@@ -175,7 +185,7 @@ export function CampaignsTable() {
               {filteredCampaigns.map((campaign) => (
                 <TableRow 
                   key={campaign.id} 
-                  className="hover:bg-gray-50 dark:hover:bg-slate-700/50"
+                  className="hover:bg-white/20 dark:hover:bg-white/5 transition-all duration-300 border-b border-white/5 dark:border-white/5"
                   data-testid={`row-campaign-${campaign.id}`}
                 >
                   <TableCell>
@@ -242,21 +252,52 @@ export function CampaignsTable() {
           </Table>
         </div>
 
-        <div className="px-6 py-4 border-t border-gray-200 dark:border-slate-700">
+        <div className="px-6 py-4 border-t border-white/10 dark:border-white/5 glass-card mx-4 mb-4 rounded-lg">
           <div className="flex items-center justify-between">
-            <div className="text-sm text-gray-500 dark:text-gray-400">
-              Showing <span className="font-medium">1</span> to{" "}
-              <span className="font-medium">{filteredCampaigns.length}</span> of{" "}
-              <span className="font-medium">{mockCampaigns.length}</span> results
+            <div className="text-sm text-gray-600 dark:text-gray-300 font-medium">
+              Showing <span className="font-bold text-gray-800 dark:text-white">1</span> to{" "}
+              <span className="font-bold text-gray-800 dark:text-white">{filteredCampaigns.length}</span> of{" "}
+              <span className="font-bold text-gray-800 dark:text-white">{mockCampaigns.length}</span> results
             </div>
             <div className="flex items-center space-x-2">
-              <Button variant="outline" size="sm" disabled data-testid="button-previous-page">
+              <Button 
+                variant="outline" 
+                size="sm" 
+                disabled 
+                data-testid="button-previous-page"
+                className="glass-card border-white/20 dark:border-white/10 text-gray-600 dark:text-gray-300"
+              >
                 Previous
               </Button>
-              <Button variant="default" size="sm">1</Button>
-              <Button variant="outline" size="sm" data-testid="button-page-2">2</Button>
-              <Button variant="outline" size="sm" data-testid="button-page-3">3</Button>
-              <Button variant="outline" size="sm" data-testid="button-next-page">
+              <Button 
+                variant="default" 
+                size="sm"
+                className="bg-gradient-to-r from-blue-500 to-violet-500 text-white border-0 shadow-lg"
+              >
+                1
+              </Button>
+              <Button 
+                variant="outline" 
+                size="sm" 
+                data-testid="button-page-2"
+                className="glass-card border-white/20 dark:border-white/10 text-gray-600 dark:text-gray-300 hover:bg-white/20 dark:hover:bg-white/10"
+              >
+                2
+              </Button>
+              <Button 
+                variant="outline" 
+                size="sm" 
+                data-testid="button-page-3"
+                className="glass-card border-white/20 dark:border-white/10 text-gray-600 dark:text-gray-300 hover:bg-white/20 dark:hover:bg-white/10"
+              >
+                3
+              </Button>
+              <Button 
+                variant="outline" 
+                size="sm" 
+                data-testid="button-next-page"
+                className="glass-card border-white/20 dark:border-white/10 text-gray-600 dark:text-gray-300 hover:bg-white/20 dark:hover:bg-white/10"
+              >
                 Next
               </Button>
             </div>

@@ -30,6 +30,12 @@
   --brand-emerald: hsl(160, 84%, 39%);
   --brand-amber: hsl(43, 96%, 56%);
   --brand-red: hsl(0, 84%, 60%);
+  
+  /* Glassmorphism Colors */
+  --glass-primary: rgba(255, 255, 255, 0.15);
+  --glass-secondary: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --glass-shadow: rgba(0, 0, 0, 0.1);
 }
 
 .dark {
@@ -52,6 +58,12 @@
   --destructive: hsl(0, 62.8%, 30.6%);
   --destructive-foreground: hsl(0, 0%, 98%);
   --ring: hsl(240, 4.9%, 83.9%);
+  
+  /* Dark Glassmorphism Colors */
+  --glass-primary: rgba(255, 255, 255, 0.08);
+  --glass-secondary: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-shadow: rgba(0, 0, 0, 0.3);
 }
 
 @layer base {
@@ -109,6 +121,14 @@
     animation: pulseGentle 2s infinite;
   }
 
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
   .loading-skeleton {
     background: linear-gradient(90deg, hsl(0, 0%, 94%) 25%, hsl(0, 0%, 88%) 50%, hsl(0, 0%, 94%) 75%);
     background-size: 200% 100%;
@@ -118,6 +138,31 @@
   .dark .loading-skeleton {
     background: linear-gradient(90deg, hsl(215, 28%, 17%) 25%, hsl(215, 20%, 25%) 50%, hsl(215, 28%, 17%) 75%);
     background-size: 200% 100%;
+  }
+
+  /* Glassmorphism Effects */
+  .glass {
+    background: var(--glass-primary);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 32px var(--glass-shadow);
+  }
+
+  .glass-card {
+    background: var(--glass-secondary);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 32px var(--glass-shadow);
+  }
+
+  .glass-intense {
+    background: var(--glass-primary);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 12px 40px var(--glass-shadow);
   }
 }
 
@@ -145,4 +190,14 @@
 @keyframes loading {
   0% { background-position: 200% 0; }
   100% { background-position: -200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 20px rgba(59, 130, 246, 0.5); }
+  to { box-shadow: 0 0 30px rgba(59, 130, 246, 0.8); }
 }
