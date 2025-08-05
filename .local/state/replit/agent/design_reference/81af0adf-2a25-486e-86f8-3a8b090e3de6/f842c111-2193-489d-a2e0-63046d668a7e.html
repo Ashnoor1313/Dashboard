@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADmyBRAND Insights - Analytics Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'brand-blue': '#3B82F6',
+                        'brand-violet': '#8B5CF6',
+                        'brand-emerald': '#10B981',
+                        'brand-amber': '#F59E0B',
+                        'brand-red': '#EF4444',
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.3s ease-in-out',
+                        'slide-up': 'slideUp 0.3s ease-out',
+                        'pulse-gentle': 'pulseGentle 2s infinite',
+                    }
+                }
+            },
+            darkMode: 'class'
+        }
+    </script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes pulseGentle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        .loading-skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+        .dark .loading-skeleton {
+            background: linear-gradient(90deg, #374151 25%, #4B5563 50%, #374151 75%);
+            background-size: 200% 100%;
+        }
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+    </style>
+</head>
+<body class="font-inter bg-gray-50 dark:bg-slate-900 transition-colors duration-300">
+    <!-- @COMPONENT: AppShell [main layout container] -->
+    <div class="min-h-screen flex">
+        <!-- @COMPONENT: Sidebar [navigation menu] -->
+        <aside class="w-64 bg-white dark:bg-slate-800 border-r border-gray-200 dark:border-slate-700 transition-colors duration-300">
+            <div class="p-6">
+                <!-- @COMPONENT: Logo [brand identity] -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-brand-blue to-brand-violet rounded-lg flex items-center justify-center">
+                        <i class="fas fa-chart-line text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900 dark:text-white">ADmyBRAND</h1>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Insights</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- @COMPONENT: Navigation [menu items] -->
+            <nav class="px-4 pb-6">
+                <div class="space-y-2">
+                    <a href="#" class="flex items-center px-3 py-2 text-sm font-medium text-white bg-brand-blue rounded-lg" data-event="click:navigateToOverview">
+                        <i class="fas fa-tachometer-alt mr-3"></i>
+                        Overview
+                    </a>
+                    <a href="#" class="flex items-center px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-700 rounded-lg transition-colors duration-200" data-event="click:navigateToAnalytics">
+                        <i class="fas fa-chart-bar mr-3"></i>
+                        Analytics
+                    </a>
+                    <a href="#" class="flex items-center px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-700 rounded-lg transition-colors duration-200" data-event="click:navigateToCampaigns">
+                        <i class="fas fa-bullhorn mr-3"></i>
+                        Campaigns
+                    </a>
+                    <a href="#" class="flex items-center px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-700 rounded-lg transition-colors duration-200" data-event="click:navigateToReports">
+                        <i class="fas fa-file-alt mr-3"></i>
+                        Reports
+                    </a>
+                    <a href="#" class="flex items-center px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-700 rounded-lg transition-colors duration-200" data-event="click:navigateToSettings">
+                        <i class="fas fa-cog mr-3"></i>
+                        Settings
+                    </a>
+                </div>
+            </nav>
+        </aside>
+        <!-- @END_COMPONENT: Sidebar -->
+
+        <!-- @COMPONENT: MainContent [dashboard content area] -->
+        <main class="flex-1 overflow-hidden">
+            <!-- @COMPONENT: Header [top navigation bar] -->
+            <header class="bg-white dark:bg-slate-800 border-b border-gray-200 dark:border-slate-700 px-6 py-4 transition-colors duration-300">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Dashboard Overview</h2>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Monitor your marketing performance in real-time</p>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4">
+                        <!-- @COMPONENT: DateRangePicker [filter control] -->
+                        <select class="px-3 py-2 text-sm border border-gray-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-brand-blue focus:border-transparent transition-all duration-200" data-event="change:handleDateRangeChange">
+                            <option>Last 7 days</option>
+                            <option>Last 30 days</option>
+                            <option>Last 90 days</option>
+                            <option>Custom range</option>
+                        </select>
+
+                        <!-- @COMPONENT: ExportButton [data export] -->
+                        <button class="flex items-center px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-slate-700 hover:bg-gray-200 dark:hover:bg-slate-600 rounded-lg transition-colors duration-200" data-event="click:handleExport">
+                            <i class="fas fa-download mr-2"></i>
+                            Export
+                        </button>
+
+                        <!-- @COMPONENT: ThemeToggle [dark/light mode] -->
+                        <button id="theme-toggle" class="p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-slate-700 rounded-lg transition-colors duration-200" data-event="click:toggleTheme">
+                            <i class="fas fa-moon dark:hidden"></i>
+                            <i class="fas fa-sun hidden dark:inline"></i>
+                        </button>
+
+                        <!-- @COMPONENT: UserProfile [user menu] -->
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 bg-gradient-to-br from-brand-violet to-brand-blue rounded-full flex items-center justify-center">
+                                <span class="text-white text-sm font-medium" data-bind="user.initials">JD</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <!-- @END_COMPONENT: Header -->
+
+            <!-- @COMPONENT: DashboardContent [main dashboard area] -->
+            <div class="p-6 overflow-y-auto h-full">
+                <!-- @COMPONENT: MetricsGrid [key performance indicators] -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <!-- @MAP: metrics.map(metric => ( -->
+                    <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 p-6 hover:shadow-md transition-all duration-300 animate-slide-up">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600 dark:text-gray-400">Total Revenue</p>
+                                <p class="text-3xl font-bold text-gray-900 dark:text-white mt-2" data-bind="metrics.revenue">$127,482</p>
+                                <div class="flex items-center mt-2">
+                                    <i class="fas fa-arrow-up text-brand-emerald text-sm mr-1"></i>
+                                    <span class="text-sm font-medium text-brand-emerald" data-bind="metrics.revenueGrowth">+12.5%</span>
+                                    <span class="text-sm text-gray-500 dark:text-gray-400 ml-1">vs last month</span>
+                                </div>
+                            </div>
+                            <div class="w-12 h-12 bg-gradient-to-br from-brand-emerald to-emerald-600 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-dollar-sign text-white"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 p-6 hover:shadow-md transition-all duration-300 animate-slide-up">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600 dark:text-gray-400">Active Users</p>
+                                <p class="text-3xl font-bold text-gray-900 dark:text-white mt-2" data-bind="metrics.users">24,891</p>
+                                <div class="flex items-center mt-2">
+                                    <i class="fas fa-arrow-up text-brand-emerald text-sm mr-1"></i>
+                                    <span class="text-sm font-medium text-brand-emerald" data-bind="metrics.usersGrowth">+8.2%</span>
+                                    <span class="text-sm text-gray-500 dark:text-gray-400 ml-1">vs last month</span>
+                                </div>
+                            </div>
+                            <div class="w-12 h-12 bg-gradient-to-br from-brand-blue to-blue-600 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-users text-white"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 p-6 hover:shadow-md transition-all duration-300 animate-slide-up">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600 dark:text-gray-400">Conversions</p>
+                                <p class="text-3xl font-bold text-gray-900 dark:text-white mt-2" data-bind="metrics.conversions">3,847</p>
+                                <div class="flex items-center mt-2">
+                                    <i class="fas fa-arrow-up text-brand-emerald text-sm mr-1"></i>
+                                    <span class="text-sm font-medium text-brand-emerald" data-bind="metrics.conversionsGrowth">+15.3%</span>
+                                    <span class="text-sm text-gray-500 dark:text-gray-400 ml-1">vs last month</span>
+                                </div>
+                            </div>
+                            <div class="w-12 h-12 bg-gradient-to-br from-brand-violet to-violet-600 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-chart-line text-white"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 p-6 hover:shadow-md transition-all duration-300 animate-slide-up">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600 dark:text-gray-400">Growth Rate</p>
+                                <p class="text-3xl font-bold text-gray-900 dark:text-white mt-2" data-bind="metrics.growthRate">22.1%</p>
+                                <div class="flex items-center mt-2">
+                                    <i class="fas fa-arrow-up text-brand-emerald text-sm mr-1"></i>
+                                    <span class="text-sm font-medium text-brand-emerald" data-bind="metrics.growthRateChange">+3.1%</span>
+                                    <span class="text-sm text-gray-500 dark:text-gray-400 ml-1">vs last month</span>
+                                </div>
+                            </div>
+                            <div class="w-12 h-12 bg-gradient-to-br from-brand-amber to-amber-600 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-trending-up text-white"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- @END_MAP )) -->
+                </div>
+                <!-- @END_COMPONENT: MetricsGrid -->
+
+                <!-- @COMPONENT: ChartsGrid [data visualization section] -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                    <!-- @COMPONENT: LineChart [revenue trends] -->
+                    <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Revenue Trends</h3>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">Monthly revenue performance</p>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="px-3 py-1 text-xs font-medium text-brand-blue bg-blue-50 dark:bg-blue-900/20 rounded-full">Revenue</button>
+                                <button class="px-3 py-1 text-xs font-medium text-gray-500 dark:text-gray-400 hover:text-brand-blue transition-colors duration-200">Profit</button>
+                            </div>
+                        </div>
+                        <div class="h-64">
+                            <canvas id="revenueChart" class="w-full h-full"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- @COMPONENT: BarChart [channel performance] -->
+                    <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Channel Performance</h3>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">Traffic by marketing channel</p>
+                            </div>
+                            <button class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors duration-200">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </button>
+                        </div>
+                        <div class="h-64">
+                            <canvas id="channelChart" class="w-full h-full"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                    <!-- @COMPONENT: PieChart [conversion sources] -->
+                    <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Conversion Sources</h3>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">Top converting channels</p>
+                            </div>
+                        </div>
+                        <div class="h-48">
+                            <canvas id="conversionChart" class="w-full h-full"></canvas>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <div class="w-3 h-3 bg-brand-blue rounded-full mr-2"></div>
+                                    <span class="text-sm text-gray-600 dark:text-gray-400">Google Ads</span>
+                                </div>
+                                <span class="text-sm font-medium text-gray-900 dark:text-white">45%</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <div class="w-3 h-3 bg-brand-emerald rounded-full mr-2"></div>
+                                    <span class="text-sm text-gray-600 dark:text-gray-400">Facebook</span>
+                                </div>
+                                <span class="text-sm font-medium text-gray-900 dark:text-white">28%</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <div class="w-3 h-3 bg-brand-violet rounded-full mr-2"></div>
+                                    <span class="text-sm text-gray-600 dark:text-gray-400">LinkedIn</span>
+                                </div>
+                                <span class="text-sm font-medium text-gray-900 dark:text-white">27%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- @COMPONENT: RealtimeStats [live metrics] -->
+                    <div class="lg:col-span-2 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Real-time Activity</h3>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">Live user interactions</p>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <div class="w-2 h-2 bg-brand-emerald rounded-full animate-pulse-gentle"></div>
+                                <span class="text-sm text-gray-500 dark:text-gray-400">Live</span>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                            <div class="text-center">
+                                <p class="text-2xl font-bold text-gray-900 dark:text-white" data-bind="realtime.activeUsers">247</p>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">Active Users</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-2xl font-bold text-gray-900 dark:text-white" data-bind="realtime.pageViews">1,284</p>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">Page Views</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-2xl font-bold text-gray-900 dark:text-white" data-bind="realtime.conversions">23</p>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">Conversions</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-2xl font-bold text-gray-900 dark:text-white" data-bind="realtime.bounceRate">2.3%</p>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">Bounce Rate</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between p-3 bg-gray-50 dark:bg-slate-700/50 rounded-lg">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-2 h-2 bg-brand-emerald rounded-full"></div>
+                                    <span class="text-sm text-gray-900 dark:text-white">New conversion from Google Ads</span>
+                                </div>
+                                <span class="text-xs text-gray-500 dark:text-gray-400">2 min ago</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-gray-50 dark:bg-slate-700/50 rounded-lg">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-2 h-2 bg-brand-blue rounded-full"></div>
+                                    <span class="text-sm text-gray-900 dark:text-white">High traffic spike detected</span>
+                                </div>
+                                <span class="text-xs text-gray-500 dark:text-gray-400">5 min ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: ChartsGrid -->
+
+                <!-- @COMPONENT: DataTable [campaign performance table] -->
+                <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700">
+                    <div class="p-6 border-b border-gray-200 dark:border-slate-700">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Campaign Performance</h3>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">Detailed breakdown of all active campaigns</p>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <!-- @COMPONENT: SearchFilter [table search] -->
+                                <div class="relative">
+                                    <input type="text" placeholder="Search campaigns..." class="pl-10 pr-4 py-2 text-sm border border-gray-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-brand-blue focus:border-transparent transition-all duration-200" data-event="input:handleTableSearch">
+                                    <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                                </div>
+                                
+                                <!-- @COMPONENT: TableFilter [column filters] -->
+                                <select class="px-3 py-2 text-sm border border-gray-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-brand-blue focus:border-transparent transition-all duration-200" data-event="change:handleTableFilter">
+                                    <option>All Campaigns</option>
+                                    <option>Active</option>
+                                    <option>Paused</option>
+                                    <option>Completed</option>
+                                </select>
+                                
+                                <button class="flex items-center px-4 py-2 text-sm font-medium text-white bg-brand-blue hover:bg-blue-600 rounded-lg transition-colors duration-200" data-event="click:handleCreateCampaign">
+                                    <i class="fas fa-plus mr-2"></i>
+                                    New Campaign
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50 dark:bg-slate-700/50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider cursor-pointer hover:text-gray-700 dark:hover:text-gray-300 transition-colors duration-200" data-event="click:sortByName">
+                                        Campaign Name
+                                        <i class="fas fa-sort ml-1"></i>
+                                    </th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider cursor-pointer hover:text-gray-700 dark:hover:text-gray-300 transition-colors duration-200" data-event="click:sortByStatus">
+                                        Status
+                                        <i class="fas fa-sort ml-1"></i>
+                                    </th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider cursor-pointer hover:text-gray-700 dark:hover:text-gray-300 transition-colors duration-200" data-event="click:sortByBudget">
+                                        Budget
+                                        <i class="fas fa-sort ml-1"></i>
+                                    </th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider cursor-pointer hover:text-gray-700 dark:hover:text-gray-300 transition-colors duration-200" data-event="click:sortBySpent">
+                                        Spent
+                                        <i class="fas fa-sort ml-1"></i>
+                                    </th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider cursor-pointer hover:text-gray-700 dark:hover:text-gray-300 transition-colors duration-200" data-event="click:sortByConversions">
+                                        Conversions
+                                        <i class="fas fa-sort ml-1"></i>
+                                    </th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider cursor-pointer hover:text-gray-700 dark:hover:text-gray-300 transition-colors duration-200" data-event="click:sortByCTR">
+                                        CTR
+                                        <i class="fas fa-sort ml-1"></i>
+                                    </th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                                        Actions
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white dark:bg-slate-800 divide-y divide-gray-200 dark:divide-slate-700">
+                                <!-- @MAP: campaigns.map(campaign => ( -->
+                                <tr class="hover:bg-gray-50 dark:hover:bg-slate-700/50 transition-colors duration-200">
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="w-8 h-8 bg-gradient-to-br from-brand-blue to-blue-600 rounded-lg flex items-center justify-center mr-3">
+                                                <i class="fas fa-bullhorn text-white text-sm"></i>
+                                            </div>
+                                            <div>
+                                                <div class="text-sm font-medium text-gray-900 dark:text-white" data-bind="campaign.name">Summer Sale 2024</div>
+                                                <div class="text-sm text-gray-500 dark:text-gray-400" data-bind="campaign.platform">Google Ads</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-400" data-bind="campaign.status">Active</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white" data-bind="campaign.budget">$5,000</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white" data-bind="campaign.spent">$3,247</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white" data-bind="campaign.conversions">127</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white" data-bind="campaign.ctr">3.2%</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                        <div class="flex items-center space-x-2">
+                                            <button class="text-brand-blue hover:text-blue-600 transition-colors duration-200" data-event="click:editCampaign">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors duration-200" data-event="click:viewCampaign">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="text-red-400 hover:text-red-600 transition-colors duration-200" data-event="click:deleteCampaign">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <tr class="hover:bg-gray-50 dark:hover:bg-slate-700/50 transition-colors duration-200">
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="w-8 h-8 bg-gradient-to-br from-brand-violet to-violet-600 rounded-lg flex items-center justify-center mr-3">
+                                                <i class="fab fa-facebook text-white text-sm"></i>
+                                            </div>
+                                            <div>
+                                                <div class="text-sm font-medium text-gray-900 dark:text-white">Brand Awareness Q2</div>
+                                                <div class="text-sm text-gray-500 dark:text-gray-400">Facebook Ads</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-400">Active</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">$8,000</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">$6,891</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">84</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">2.8%</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                        <div class="flex items-center space-x-2">
+                                            <button class="text-brand-blue hover:text-blue-600 transition-colors duration-200">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors duration-200">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="text-red-400 hover:text-red-600 transition-colors duration-200">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <tr class="hover:bg-gray-50 dark:hover:bg-slate-700/50 transition-colors duration-200">
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="w-8 h-8 bg-gradient-to-br from-brand-emerald to-emerald-600 rounded-lg flex items-center justify-center mr-3">
+                                                <i class="fab fa-linkedin text-white text-sm"></i>
+                                            </div>
+                                            <div>
+                                                <div class="text-sm font-medium text-gray-900 dark:text-white">B2B Lead Generation</div>
+                                                <div class="text-sm text-gray-500 dark:text-gray-400">LinkedIn Ads</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800 dark:bg-yellow-900/20 dark:text-yellow-400">Paused</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">$3,500</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">$2,156</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">45</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">4.1%</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                        <div class="flex items-center space-x-2">
+                                            <button class="text-brand-blue hover:text-blue-600 transition-colors duration-200">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors duration-200">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="text-red-400 hover:text-red-600 transition-colors duration-200">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <!-- @END_MAP )) -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- @COMPONENT: TablePagination [pagination controls] -->
+                    <div class="px-6 py-4 border-t border-gray-200 dark:border-slate-700">
+                        <div class="flex items-center justify-between">
+                            <div class="text-sm text-gray-500 dark:text-gray-400">
+                                Showing <span class="font-medium">1</span> to <span class="font-medium">3</span> of <span class="font-medium">12</span> results
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <button class="px-3 py-2 text-sm font-medium text-gray-500 dark:text-gray-400 bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-600 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-700 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed" disabled data-event="click:previousPage">
+                                    Previous
+                                </button>
+                                <button class="px-3 py-2 text-sm font-medium text-white bg-brand-blue rounded-lg">1</button>
+                                <button class="px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-600 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-700 transition-colors duration-200" data-event="click:goToPage">2</button>
+                                <button class="px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-600 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-700 transition-colors duration-200" data-event="click:goToPage">3</button>
+                                <button class="px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-600 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-700 transition-colors duration-200" data-event="click:nextPage">
+                                    Next
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: DataTable -->
+            </div>
+            <!-- @END_COMPONENT: DashboardContent -->
+        </main>
+        <!-- @END_COMPONENT: MainContent -->
+    </div>
+    <!-- @END_COMPONENT: AppShell -->
+
+    <!-- @COMPONENT: LoadingSkeletons [loading states] -->
+    <div id="loading-overlay" class="fixed inset-0 bg-white dark:bg-slate-900 z-50 hidden">
+        <div class="p-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white dark:bg-slate-800 rounded-xl p-6">
+                    <div class="h-4 bg-gray-200 dark:bg-slate-700 rounded loading-skeleton mb-2"></div>
+                    <div class="h-8 bg-gray-200 dark:bg-slate-700 rounded loading-skeleton mb-2"></div>
+                    <div class="h-3 bg-gray-200 dark:bg-slate-700 rounded loading-skeleton w-3/4"></div>
+                </div>
+                <div class="bg-white dark:bg-slate-800 rounded-xl p-6">
+                    <div class="h-4 bg-gray-200 dark:bg-slate-700 rounded loading-skeleton mb-2"></div>
+                    <div class="h-8 bg-gray-200 dark:bg-slate-700 rounded loading-skeleton mb-2"></div>
+                    <div class="h-3 bg-gray-200 dark:bg-slate-700 rounded loading-skeleton w-3/4"></div>
+                </div>
+                <div class="bg-white dark:bg-slate-800 rounded-xl p-6">
+                    <div class="h-4 bg-gray-200 dark:bg-slate-700 rounded loading-skeleton mb-2"></div>
+                    <div class="h-8 bg-gray-200 dark:bg-slate-700 rounded loading-skeleton mb-2"></div>
+                    <div class="h-3 bg-gray-200 dark:bg-slate-700 rounded loading-skeleton w-3/4"></div>
+                </div>
+                <div class="bg-white dark:bg-slate-800 rounded-xl p-6">
+                    <div class="h-4 bg-gray-200 dark:bg-slate-700 rounded loading-skeleton mb-2"></div>
+                    <div class="h-8 bg-gray-200 dark:bg-slate-700 rounded loading-skeleton mb-2"></div>
+                    <div class="h-3 bg-gray-200 dark:bg-slate-700 rounded loading-skeleton w-3/4"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: LoadingSkeletons -->
+
+    <script>
+        // @STATE: darkMode:boolean = false
+        // @FUNCTIONALITY: Theme toggle implementation
+        (function() {
+            const themeToggle = document.getElementById('theme-toggle');
+            const html = document.documentElement;
+            
+            // Check for saved theme preference or default to light mode
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            
+            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                html.classList.add('dark');
+            }
+
+            themeToggle.addEventListener('click', () => {
+                html.classList.toggle('dark');
+                localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+            });
+        })();
+
+        // @FUNCTIONALITY: Chart initialization and data visualization
+        (function() {
+            // Initialize Revenue Trend Chart (Line Chart)
+            const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+            new Chart(revenueCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    datasets: [{
+                        label: 'Revenue',
+                        data: [65000, 78000, 85000, 92000, 108000, 127482],
+                        borderColor: '#3B82F6',
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return '$' + (value / 1000) + 'k';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Initialize Channel Performance Chart (Bar Chart)
+            const channelCtx = document.getElementById('channelChart').getContext('2d');
+            new Chart(channelCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Google Ads', 'Facebook', 'LinkedIn', 'Twitter', 'Email', 'Organic'],
+                    datasets: [{
+                        label: 'Traffic',
+                        data: [12500, 8900, 4200, 2800, 6400, 9100],
+                        backgroundColor: [
+                            '#3B82F6',
+                            '#8B5CF6',
+                            '#10B981',
+                            '#F59E0B',
+                            '#EF4444',
+                            '#6B7280'
+                        ],
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        },
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+
+            // Initialize Conversion Sources Chart (Pie Chart)
+            const conversionCtx = document.getElementById('conversionChart').getContext('2d');
+            new Chart(conversionCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Google Ads', 'Facebook', 'LinkedIn'],
+                    datasets: [{
+                        data: [45, 28, 27],
+                        backgroundColor: [
+                            '#3B82F6',
+                            '#10B981',
+                            '#8B5CF6'
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    cutout: '70%'
+                }
+            });
+        })();
+
+        // @FUNCTIONALITY: Real-time data simulation
+        (function() {
+            const realtimeElements = {
+                activeUsers: document.querySelector('[data-bind="realtime.activeUsers"]'),
+                pageViews: document.querySelector('[data-bind="realtime.pageViews"]'),
+                conversions: document.querySelector('[data-bind="realtime.conversions"]'),
+                bounceRate: document.querySelector('[data-bind="realtime.bounceRate"]')
+            };
+
+            function updateRealtimeData() {
+                // Simulate real-time data updates
+                const baseUsers = 247;
+                const baseViews = 1284;
+                const baseConversions = 23;
+                const baseBounce = 2.3;
+
+                realtimeElements.activeUsers.textContent = baseUsers + Math.floor(Math.random() * 20 - 10);
+                realtimeElements.pageViews.textContent = baseViews + Math.floor(Math.random() * 100 - 50);
+                realtimeElements.conversions.textContent = baseConversions + Math.floor(Math.random() * 6 - 3);
+                realtimeElements.bounceRate.textContent = (baseBounce + (Math.random() * 0.4 - 0.2)).toFixed(1) + '%';
+            }
+
+            // Update every 5 seconds
+            setInterval(updateRealtimeData, 5000);
+        })();
+
+        // @FUNCTIONALITY: Loading states and animations
+        (function() {
+            // Simulate loading states for demo purposes
+            function showLoadingState() {
+                document.getElementById('loading-overlay').classList.remove('hidden');
+                setTimeout(() => {
+                    document.getElementById('loading-overlay').classList.add('hidden');
+                }, 1500);
+            }
+
+            // Add loading simulation to navigation clicks
+            document.querySelectorAll('nav a').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    if (e.target.textContent.trim() !== 'Overview') {
+                        e.preventDefault();
+                        showLoadingState();
+                    }
+                });
+            });
+        })();
+
+        // TODO: Implement business logic for:
+        // - Form submissions and data processing
+        // - API calls for real data fetching
+        // - State management for complex interactions
+        // - Export functionality (PDF/CSV generation)
+        // - Advanced filtering and sorting logic
+        // - Campaign CRUD operations
+        // - User authentication and authorization
+        // - Real-time data connections (WebSocket/SSE)
+        // - Data validation and error handling
+        // - Performance monitoring and analytics tracking
+    </script>
+</body>
+</html>
